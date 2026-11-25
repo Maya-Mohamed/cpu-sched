@@ -19,13 +19,16 @@ public class RoundRobin {
      public boolean isEmpty()        {
          return queue.isEmpty();
      }
+
      public Process pollNext()       {
          return queue.pollFirst();
      }
+
      public List<Process> snapshot() {
          return new ArrayList<>(queue);
      }
-    public SliceResult executeSlice(Process p, int start) {
+
+     public SliceResult executeSlice(Process p, int start) {
         int slice = Math.min(quantum, p.remainingtime);
 
         if (p.firststarttime == -1) p.firststarttime = start;  // only the first time
